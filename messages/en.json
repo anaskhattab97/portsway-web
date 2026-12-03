@@ -11,7 +11,8 @@
     "contact": "Contact",
     "quote": "Get a Quote",
     "whatsapp": "Chat on WhatsApp",
-    "switch": "عربي"
+    "switch": "عربي",
+    "plan": "Plan a shipment"
   },
   "hero": {
     "kicker": "25 years in freight & logistics",
@@ -106,7 +107,9 @@
     "s4": "We deliver & update",
     "s4body": "To your door, with updates at every stage."
   },
-  "clients": { "title": "Trusted by leading companies" },
+  "clients": {
+    "title": "Trusted by leading companies"
+  },
   "quote": {
     "title": "Have a shipment? ",
     "titleBold": "Let's plan it together",
@@ -162,5 +165,60 @@
     "follow": "Follow us",
     "facebook": "Facebook",
     "member": "FIATA member · Amman, Jordan"
+  },
+  "planner": {
+    "eyebrow": "Plan your shipment",
+    "title": "Price your lane ",
+    "titleBold": "in two taps",
+    "lead": "Pick your loading point and cargo type, and get the transit time and the right mode right away.",
+    "q1": "Where are you shipping from?",
+    "q2": "What are you shipping?",
+    "origins": {
+      "turkey": "Türkiye",
+      "europe": "Europe",
+      "sea": "World ports"
+    },
+    "originsSub": {
+      "turkey": "Istanbul · Mersin",
+      "europe": "10+ countries",
+      "sea": "FCL · Ro-Ro"
+    },
+    "cargo": {
+      "general": "General cargo",
+      "heavy": "Heavy equipment",
+      "cold": "Temperature-controlled"
+    },
+    "cargoSub": {
+      "general": "Foodstuffs, machinery, raw materials",
+      "heavy": "Up to 250 tons per piece",
+      "cold": "Unbroken cold chain"
+    },
+    "resultTitle": "Suggested lane",
+    "transit": "Transit time to Jordan",
+    "days": "days",
+    "mode": "Mode",
+    "includes": "Includes",
+    "note": "Transit is indicative for the Jordan lane and confirmed in the quote. For other destinations we calculate it from the delivery point.",
+    "cta": "Send the request on WhatsApp",
+    "modes": {
+      "road": "TIR road / Ro-Ro",
+      "roadHeavy": "Low-bed · Modular · SPMT",
+      "sea": "Sea FCL / Ro-Ro",
+      "cold": "Reefer trucks"
+    },
+    "inc": {
+      "customs": "Customs clearance",
+      "tracking": "Updates at every stage",
+      "permits": "Permits & escort",
+      "door": "Door delivery",
+      "temp": "Temperature monitoring",
+      "port": "Port handling"
+    },
+    "wa": {
+      "line1": "Shipment planning request",
+      "from": "Loading point",
+      "cargo": "Cargo type",
+      "transit": "Estimated transit"
+    }
   }
 }

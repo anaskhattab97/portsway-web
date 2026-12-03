@@ -353,8 +353,7 @@ export default function Particles({ step }: { step: number }) {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
-      style={{ background: "radial-gradient(90% 70% at 30% 45%, #08275f 0%, #020d22 65%)" }}
+      className="pointer-events-none fixed inset-0 z-[1] h-full w-full"
     />
   )
 }

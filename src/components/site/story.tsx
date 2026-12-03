@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { useTranslations } from "next-intl"
 
 const Particles = dynamic(() => import("./particles"), { ssr: false })
+const Backdrop = dynamic(() => import("./backdrop"), { ssr: false })
 
 const WA = "https://wa.me/962799904095"
 
@@ -37,7 +38,7 @@ function Step({
       data-step
       className="flex min-h-svh items-center px-[max(5vw,16px)] pt-28 pb-14 max-[820px]:items-end max-[820px]:pb-12"
     >
-      <div className="relative z-[1] w-[min(560px,100%)] ltr:mr-auto rtl:ml-auto max-[820px]:-mx-4 max-[820px]:w-auto max-[820px]:bg-[linear-gradient(180deg,transparent,rgb(2_13_34/.92)_22%)] max-[820px]:px-4 max-[820px]:pt-10">
+      <div className="relative z-[2] w-[min(560px,100%)] ltr:mr-auto rtl:ml-auto max-[820px]:-mx-4 max-[820px]:w-auto max-[820px]:bg-[linear-gradient(180deg,transparent,rgb(2_13_34/.92)_22%)] max-[820px]:px-4 max-[820px]:pt-10">
         <p className="inline-flex items-center gap-2.5 text-[15px] font-medium text-[#ffcf96]">
           <i className="size-2 rounded-full bg-amber shadow-[0_0_0_6px_rgb(241_143_25/.22)]" />
           {kicker}
@@ -114,6 +115,7 @@ export default function Story() {
 
   return (
     <>
+      <Backdrop step={step} />
       <Particles step={step} />
       <nav
         aria-label="story"
@@ -131,7 +133,7 @@ export default function Story() {
         ))}
       </nav>
 
-      <div ref={host} className="relative z-[1]">
+      <div ref={host} className="relative z-[2]">
         <Step
           id="s0"
           hero

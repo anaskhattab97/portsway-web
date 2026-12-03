@@ -27,6 +27,7 @@ export default function SiteNav() {
   const links = [
     ["#s2", t("lanes")],
     ["#s5", t("heavy")],
+    ["#planner", t("plan")],
     ["#work", t("work")],
     ["#services", t("services")],
     ["#quote", t("contact")],
