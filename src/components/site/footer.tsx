@@ -1,0 +1,58 @@
+import Image from "next/image"
+import { useTranslations } from "next-intl"
+
+const FACEBOOK = "https://www.facebook.com/portswayjo"
+const WA = "https://wa.me/962799904095"
+
+export default function SiteFooter() {
+  const t = useTranslations()
+  const f = useTranslations("footer")
+
+  return (
+    <footer className="border-line relative z-[2] border-t bg-night px-[max(5vw,16px)] pb-7 pt-16 text-[15px] text-[#8ea3c4]">
+      <div className="wrap grid grid-cols-[2fr_1fr_1fr_1fr] gap-8 max-[860px]:grid-cols-2 max-[480px]:grid-cols-1">
+        <div>
+          <a href="#s0" className="flex items-center gap-2.5">
+            <Image src="/anchor.png" alt="" width={154} height={200} className="h-11 w-auto" />
+            <span className="whitespace-nowrap text-[20px] font-bold text-white" dir="ltr">
+              PORTS <b className="text-amber">WAY</b>
+            </span>
+          </a>
+          <p className="mt-3.5 max-w-[40ch]">{f("about")}</p>
+        </div>
+
+        <div>
+          <h4 className="mb-3 font-semibold text-white">{f("services")}</h4>
+          <ul className="grid list-none gap-2 p-0">
+            <li><a href="#s2" className="no-underline hover:text-amber">{t("services.lanes")}</a></li>
+            <li><a href="#s5" className="no-underline hover:text-amber">{t("services.heavy")}</a></li>
+            <li><a href="#services" className="no-underline hover:text-amber">{t("services.sea")}</a></li>
+            <li><a href="#services" className="no-underline hover:text-amber">{t("services.customs")}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-3 font-semibold text-white">{f("company")}</h4>
+          <ul className="grid list-none gap-2 p-0">
+            <li><a href="#work" className="no-underline hover:text-amber">{t("nav.work")}</a></li>
+            <li><a href="#quote" className="no-underline hover:text-amber">{t("nav.quote")}</a></li>
+            <li><a href={WA} className="no-underline hover:text-amber">{t("nav.whatsapp")}</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-3 font-semibold text-white">{f("follow")}</h4>
+          <ul className="grid list-none gap-2 p-0">
+            <li><a href={FACEBOOK} className="no-underline hover:text-amber">{f("facebook")}</a></li>
+            <li dir="ltr" className="text-start">info@portsway.net</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-line wrap mt-11 flex flex-wrap justify-between gap-3 border-t pt-5">
+        <span>© 2027 Portsway</span>
+        <span>{f("member")}</span>
+      </div>
+    </footer>
+  )
+}

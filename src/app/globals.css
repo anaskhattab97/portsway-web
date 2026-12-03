@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #020d22;
+  --color-deep: #04193f;
+  --color-brand: #0646AA;
+  --color-glow: #5d8fe8;
+  --color-amber: #F18F19;
+  --color-ink: #eef3fb;
+  --color-mut: #9fb2cf;
+  --color-line: rgb(255 255 255 / 0.12);
+  --font-sans: var(--font-alexandria), system-ui, sans-serif;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.85;
+    overflow-x: clip;
+  }
+
+  /* Arabic is a connected script: negative tracking cramps it, and its
+     ascenders and descenders need more leading than Latin. */
+  h1, h2, h3 {
+    font-weight: 200;
+    line-height: 1.42;
+    letter-spacing: 0;
+    margin: 0;
+    text-wrap: balance;
+  }
+  [dir="ltr"] h1, [dir="ltr"] h2, [dir="ltr"] h3 {
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+}
+
+/* Components sit in Tailwind's components layer so utilities such as
+   `hidden` still win over them. */
+@layer components {
+  .band { padding-block: clamp(72px, 9vw, 140px); padding-inline: max(5vw, 16px); }
+  .wrap { max-width: 1240px; margin-inline: auto; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding-inline: 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background .25s, transform .25s, border-color .25s;
+  }
+  .btn-p { background: var(--color-amber); color: #04122e; }
+  .btn-p:hover { background: #ffa53a; transform: translateY(-1px); }
+  .btn-s { border-color: rgb(255 255 255 / .3); color: #fff; background: rgb(255 255 255 / .03); }
+  .btn-s:hover { border-color: #fff; background: rgb(255 255 255 / .08); }
+
+  .arr { display: inline-block; }
+  [dir="rtl"] .arr { transform: scaleX(-1); }
+
+  .lead { font-size: 18px; color: var(--color-mut); max-width: 58ch; margin-top: 18px; }
+
+  .field {
+    font-size: 16px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.04);
+    color: #fff;
+    font-family: inherit;
+  }
+  .field:focus {
+    border-color: var(--color-amber);
+    outline: none;
+    box-shadow: 0 0 0 4px rgb(241 143 25 / 0.18);
+  }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
