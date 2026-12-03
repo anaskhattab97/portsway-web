@@ -9,7 +9,8 @@ import { useEffect, useState } from "react"
  */
 const CLIPS = [
   { src: "/v/hero.mp4", poster: "/v/hero.jpg", steps: [0, 1, 2] },
-  { src: "/v/port.mp4", poster: "/v/port.jpg", steps: [3, 4] },
+  { src: "/v/port.mp4", poster: "/v/port.jpg", steps: [3] },
+  { src: "/v/air.mp4", poster: "/v/air.jpg", steps: [4] },
   { src: "/v/heavy.mp4", poster: "/v/heavy.jpg", steps: [5, 6] },
 ]
 
