@@ -1,8 +1,10 @@
-import Image from "next/image"
 import { useTranslations } from "next-intl"
+import { asset } from "@/lib/asset"
 
 const FACEBOOK = "https://www.facebook.com/portswayjo"
-const SHOTS = Array.from({ length: 18 }, (_, i) => `/g/${String(i + 1).padStart(2, "0")}.webp`)
+const SHOTS = Array.from({ length: 18 }, (_, i) =>
+  asset(`/g/${String(i + 1).padStart(2, "0")}.webp`),
+)
 
 export default function Gallery() {
   const t = useTranslations("work")
@@ -30,7 +32,7 @@ export default function Gallery() {
                 i === 0 || i === 8 ? "col-span-2 row-span-2 max-[520px]:col-span-1 max-[520px]:row-span-1" : ""
               }`}
             >
-              <Image
+              <img
                 src={src}
                 alt=""
                 width={360}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { landCells, CITIES, LANES } from "@/lib/land"
+import { asset } from "@/lib/asset"
 
 type Pt = { x: number; y: number; z: number }
 type Shape = Pt[]
@@ -181,7 +182,7 @@ export default function Particles({ step }: { step: number }) {
     octx.direction = "ltr"
 
     const img = new Image()
-    img.src = "/anchor.png"
+    img.src = asset("/anchor.png")
 
     let shapes: (Shape | null)[] = []
     const buildShapes = () => {

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { asset } from "@/lib/asset"
 
 /**
  * Cinematic backdrop behind the particle story. Each clip is atmosphere, not
@@ -8,10 +9,10 @@ import { useEffect, useState } from "react"
  * gallery section.
  */
 const CLIPS = [
-  { src: "/v/hero.mp4", poster: "/v/hero.jpg", steps: [0, 1, 2] },
-  { src: "/v/port.mp4", poster: "/v/port.jpg", steps: [3] },
-  { src: "/v/air.mp4", poster: "/v/air.jpg", steps: [4] },
-  { src: "/v/heavy.mp4", poster: "/v/heavy.jpg", steps: [5, 6] },
+  { src: asset("/v/hero.mp4"), poster: asset("/v/hero.jpg"), steps: [0, 1, 2] },
+  { src: asset("/v/port.mp4"), poster: asset("/v/port.jpg"), steps: [3] },
+  { src: asset("/v/air.mp4"), poster: asset("/v/air.jpg"), steps: [4] },
+  { src: asset("/v/heavy.mp4"), poster: asset("/v/heavy.jpg"), steps: [5, 6] },
 ]
 
 export default function Backdrop({ step }: { step: number }) {

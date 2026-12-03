@@ -1,5 +1,5 @@
-import Image from "next/image"
 import { useTranslations } from "next-intl"
+import { asset } from "@/lib/asset"
 
 const FACEBOOK = "https://www.facebook.com/portswayjo"
 const WA = "https://wa.me/962799904095"
@@ -13,7 +13,7 @@ export default function SiteFooter() {
       <div className="wrap grid grid-cols-[2fr_1fr_1fr_1fr] gap-8 max-[860px]:grid-cols-2 max-[480px]:grid-cols-1">
         <div>
           <a href="#s0" className="flex items-center gap-2.5">
-            <Image src="/anchor.png" alt="" width={154} height={200} className="h-11 w-auto" />
+            <img src={asset("/anchor.png")} alt="" width={154} height={200} className="h-11 w-auto" />
             <span className="whitespace-nowrap text-[20px] font-bold text-white" dir="ltr">
               PORTS <b className="text-amber">WAY</b>
             </span>

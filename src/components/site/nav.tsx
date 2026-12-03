@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import { usePathname, useRouter } from "@/i18n/navigation"
+import { asset } from "@/lib/asset"
 
 export default function SiteNav() {
   const t = useTranslations("nav")
@@ -46,7 +46,7 @@ export default function SiteNav() {
       >
         <div className="mx-auto flex min-h-[76px] max-w-[calc(1240px+10vw)] items-center gap-6 px-[max(5vw,16px)]">
           <a href="#s0" className="flex items-center gap-2.5" aria-label="Portsway">
-            <Image src="/anchor.png" alt="" width={154} height={200} className="h-[42px] w-auto" priority />
+            <img src={asset("/anchor.png")} alt="" width={154} height={200} className="h-[42px] w-auto" />
             <span className="whitespace-nowrap text-[20px] font-bold tracking-[.02em]" dir="ltr">
               PORTS <b className="text-amber">WAY</b>
             </span>
