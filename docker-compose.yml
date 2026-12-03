@@ -1,0 +1,22 @@
+# Test deploy for the Portsway website.
+#
+# Reachable right away at http://<server-ip>:8090 — no DNS and no certificate
+# needed, which is what a preview wants. Switching to a real hostname later is
+# the two commented lines below plus a DNS record; Traefik on this server
+# already terminates TLS for the other sites.
+services:
+  portsway-web:
+    build:
+      context: https://github.com/anaskhattab97/portsway-web.git#main
+    container_name: portsway-web
+    restart: unless-stopped
+    ports:
+      - "8090:3000"
+    environment:
+      - NODE_ENV=production
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.portsway.rule=Host(`new.portsway.net`)"
+    #   - "traefik.http.routers.portsway.entrypoints=websecure"
+    #   - "traefik.http.routers.portsway.tls.certresolver=mytlschallenge"
+    #   - "traefik.http.services.portsway.loadbalancer.server.port=3000"
