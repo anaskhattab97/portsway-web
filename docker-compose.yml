@@ -1,22 +1,51 @@
-# Test deploy for the Portsway website.
+# Test deploy for the Portsway website, as it actually runs on the VPS.
 #
-# Reachable right away at http://<server-ip>:8090 — no DNS and no certificate
-# needed, which is what a preview wants. Switching to a real hostname later is
-# the two commented lines below plus a DNS record; Traefik on this server
-# already terminates TLS for the other sites.
+# Compose rejects a git URL as a build context, so the Dockerfile is not used
+# here: the official Node image clones the repo and builds on first boot, and
+# the named volume keeps that build so a restart only starts the server.
+# next start refuses an output: standalone build, so the server runs from
+# .next/standalone with public/ and the static assets copied beside it.
+#
+# Reachable right away at http://<server-ip>:8090 — no DNS and no certificate,
+# which is what a preview wants. For a real hostname, drop this in favour of
+# the Traefik labels at the bottom plus a DNS record; Traefik on this server
+# already terminates TLS for the other sites. Pick a router name other than
+# `portsway`, which the ERP (erp.portsway.net) already uses.
 services:
   portsway-web:
-    build:
-      context: https://github.com/anaskhattab97/portsway-web.git#main
+    image: node:22-alpine
     container_name: portsway-web
     restart: unless-stopped
+    working_dir: /app
     ports:
       - "8090:3000"
     environment:
       - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    volumes:
+      - app:/app
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        set -e;
+        apk add --no-cache git;
+        if [ ! -f /app/.next/BUILD_ID ]; then
+        rm -rf /app/* /app/.[!.]* 2>/dev/null || true;
+        git clone --depth 1 --branch main https://github.com/anaskhattab97/portsway-web.git /app;
+        cd /app && NODE_ENV=development npm ci && npm run build;
+        fi;
+        cd /app;
+        mkdir -p .next/standalone/public .next/standalone/.next/static;
+        cp -r public/. .next/standalone/public/;
+        cp -r .next/static/. .next/standalone/.next/static/;
+        cd /app/.next/standalone && exec node server.js
     # labels:
     #   - "traefik.enable=true"
-    #   - "traefik.http.routers.portsway.rule=Host(`new.portsway.net`)"
-    #   - "traefik.http.routers.portsway.entrypoints=websecure"
-    #   - "traefik.http.routers.portsway.tls.certresolver=mytlschallenge"
-    #   - "traefik.http.services.portsway.loadbalancer.server.port=3000"
+    #   - "traefik.http.routers.portsway-web.rule=Host(`new.portsway.net`)"
+    #   - "traefik.http.routers.portsway-web.entrypoints=websecure"
+    #   - "traefik.http.routers.portsway-web.tls.certresolver=mytlschallenge"
+    #   - "traefik.http.services.portsway-web.loadbalancer.server.port=3000"
+volumes:
+  app:
