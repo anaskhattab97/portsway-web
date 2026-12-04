@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl"
 import { asset } from "@/lib/asset"
+import { SOCIAL } from "@/lib/social"
 
-const FACEBOOK = "https://www.facebook.com/portswayjo"
 const WA = "https://wa.me/962799904095"
 
 export default function SiteFooter() {
@@ -44,7 +44,9 @@ export default function SiteFooter() {
         <div>
           <h4 className="mb-3 font-semibold text-white">{f("follow")}</h4>
           <ul className="grid list-none gap-2 p-0">
-            <li><a href={FACEBOOK} className="no-underline hover:text-amber">{f("facebook")}</a></li>
+            <li><a href={SOCIAL.facebook} className="no-underline hover:text-amber">{f("facebook")}</a></li>
+            <li><a href={SOCIAL.instagram} className="no-underline hover:text-amber">{f("instagram")}</a></li>
+            <li><a href={SOCIAL.linkedin} className="no-underline hover:text-amber">{f("linkedin")}</a></li>
             <li dir="ltr" className="text-start">info@portsway.net</li>
           </ul>
         </div>

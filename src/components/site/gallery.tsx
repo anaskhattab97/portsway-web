@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl"
 import { asset } from "@/lib/asset"
+import { SOCIAL } from "@/lib/social"
 
-const FACEBOOK = "https://www.facebook.com/portswayjo"
+const FACEBOOK = SOCIAL.facebook
 const SHOTS = Array.from({ length: 18 }, (_, i) =>
   asset(`/g/${String(i + 1).padStart(2, "0")}.webp`),
 )

@@ -5,6 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation"
 import { routing, type AppLocale } from "@/i18n/routing"
 import { asset } from "@/lib/asset"
+import { SOCIAL_LINKS } from "@/lib/social"
 import "../globals.css"
 
 const alexandria = Alexandria({
@@ -52,9 +53,34 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
   const messages = await getMessages()
   const dir = locale === "ar" ? "rtl" : "ltr"
 
+  // Ties the company's own profiles to the site for search engines. Only the
+  // details the client confirmed: the closing time is still unconfirmed, so no
+  // opening hours are claimed here.
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Portsway",
+    alternateName: "مؤسسة طريق الموانئ للخدمات اللوجستية",
+    url: "https://portsway.net",
+    logo: "https://portsway.net/anchor.png",
+    email: "info@portsway.net",
+    telephone: "+962796719967",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "شارع مأدبا، الجويدة",
+      addressLocality: "عمّان",
+      addressCountry: "JO",
+    },
+    sameAs: SOCIAL_LINKS,
+  }
+
   return (
     <html lang={locale} dir={dir} className={alexandria.variable} suppressHydrationWarning>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+        />
         <NextIntlClientProvider messages={messages}>
           {props.children}
         </NextIntlClientProvider>

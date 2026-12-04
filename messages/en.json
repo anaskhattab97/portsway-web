@@ -164,12 +164,14 @@
     "hoursValue": "Sat – Thu, 9 AM – 6 PM"
   },
   "footer": {
-    "about": "25 years in road, sea, air and heavy transport between Europe, Türkiye and the Arab world.",
+    "about": "25 years in road, sea, air and heavy transport between Europe, Türkiye, the Gulf and the Arab world.",
     "services": "Services",
     "company": "Company",
     "follow": "Follow us",
     "facebook": "Facebook",
-    "member": "FIATA member · Amman, Jordan"
+    "member": "FIATA member · Amman, Jordan",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn"
   },
   "planner": {
     "eyebrow": "Plan your shipment",
