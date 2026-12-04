@@ -25,8 +25,8 @@ export default function SiteNav() {
   }, [])
 
   const links = [
-    ["#s2", t("lanes")],
-    ["#s5", t("heavy")],
+    ["#gulf", t("lanes")],
+    ["#heavy", t("heavy")],
     ["#planner", t("plan")],
     ["#work", t("work")],
     ["#services", t("services")],
@@ -45,7 +45,7 @@ export default function SiteNav() {
         }`}
       >
         <div className="mx-auto flex min-h-[76px] max-w-[calc(1240px+10vw)] items-center gap-6 px-[max(5vw,16px)]">
-          <a href="#s0" className="flex items-center gap-2.5" aria-label="Portsway">
+          <a href="#hero" className="flex items-center gap-2.5" aria-label="Portsway">
             <img src={asset("/anchor.png")} alt="" width={154} height={200} className="h-[42px] w-auto" />
             <span className="whitespace-nowrap text-[20px] font-bold tracking-[.02em]" dir="ltr">
               PORTS <b className="text-amber">WAY</b>

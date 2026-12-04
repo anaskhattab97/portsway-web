@@ -102,15 +102,18 @@ export default function Story() {
     return () => removeEventListener("scroll", onScroll)
   }, [])
 
+  // Named rather than numbered: the nav and the footer link straight to these,
+  // so a step inserted in the middle no longer shifts every anchor.
   const steps = [
-    { id: "s0" },
-    { id: "s1" },
-    { id: "s2" },
-    { id: "s3" },
-    { id: "s4" },
-    { id: "s5" },
-    { id: "s6" },
-    { id: "s7" },
+    { id: "hero" },
+    { id: "anchor" },
+    { id: "gulf" },
+    { id: "road" },
+    { id: "sea" },
+    { id: "air" },
+    { id: "heavy" },
+    { id: "tons" },
+    { id: "network" },
   ]
 
   return (
@@ -135,7 +138,7 @@ export default function Story() {
 
       <div ref={host} className="relative z-[2]">
         <Step
-          id="s0"
+          id="hero"
           hero
           kicker={t("hero.kicker")}
           title={t("hero.titleTop")}
@@ -157,14 +160,22 @@ export default function Story() {
         </Step>
 
         <Step
-          id="s1"
+          id="anchor"
           kicker={t("story.anchorKicker")}
           title={t("story.anchorTitle")}
           bold={t("story.anchorTitleBold")}
           lead={t("story.anchorLead")}
         />
         <Step
-          id="s2"
+          id="gulf"
+          kicker={t("story.gulfKicker")}
+          title={t("story.gulfTitle")}
+          bold={t("story.gulfTitleBold")}
+          lead={t("story.gulfLead")}
+          cta={{ href: "#planner", label: t("story.gulfCta") }}
+        />
+        <Step
+          id="road"
           kicker={t("story.roadKicker")}
           title={t("story.roadTitle")}
           bold={t("story.roadTitleBold")}
@@ -176,21 +187,21 @@ export default function Story() {
           ]}
         />
         <Step
-          id="s3"
+          id="sea"
           kicker={t("story.seaKicker")}
           title={t("story.seaTitle")}
           bold={t("story.seaTitleBold")}
           lead={t("story.seaLead")}
         />
         <Step
-          id="s4"
+          id="air"
           kicker={t("story.airKicker")}
           title={t("story.airTitle")}
           bold={t("story.airTitleBold")}
           lead={t("story.airLead")}
         />
         <Step
-          id="s5"
+          id="heavy"
           kicker={t("story.heavyKicker")}
           title={t("story.heavyTitle")}
           bold={t("story.heavyTitleBold")}
@@ -201,14 +212,14 @@ export default function Story() {
           ]}
         />
         <Step
-          id="s6"
+          id="tons"
           kicker={t("story.tonKicker")}
           bold={t("story.tonTitle")}
           lead={t("story.tonLead")}
           cta={{ href: "#quote", label: t("story.tonCta") }}
         />
         <Step
-          id="s7"
+          id="network"
           kicker={t("story.netKicker")}
           title={t("story.netTitle")}
           bold={t("story.netTitleBold")}

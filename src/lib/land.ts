@@ -25,9 +25,11 @@ export const CITIES: Record<string, [number, number]> = {
   belgrade: [20.46, 44.8],
   istanbul: [29, 41],
   mersin: [34.6, 36.8],
+  damascus: [36.3, 33.5],
   amman: [35.9, 31.95],
   baghdad: [44.4, 33.3],
   riyadh: [46.7, 24.7],
+  dammam: [50.1, 26.4],
   dubai: [55.3, 25.2],
   cairo: [31.2, 30],
   algiers: [3.06, 36.75],
@@ -43,9 +45,14 @@ export const LANES: [string, string][] = [
   ["warsaw", "istanbul"],
   ["istanbul", "amman"],
   ["mersin", "amman"],
+  // The Gulf corridor, both ways: the Gulf runs through Amman to Damascus and
+  // on to Istanbul and Europe, which is what makes Jordan the land bridge.
+  ["dubai", "dammam"],
+  ["dammam", "riyadh"],
+  ["riyadh", "amman"],
+  ["amman", "damascus"],
+  ["damascus", "istanbul"],
   ["amman", "baghdad"],
-  ["amman", "riyadh"],
-  ["amman", "dubai"],
   ["amman", "cairo"],
   ["amman", "algiers"],
 ]

@@ -1,19 +1,19 @@
 import { useTranslations } from "next-intl"
-import { Truck, Ship, Plane, FileCheck, Snowflake, Zap, Boxes } from "lucide-react"
+import { Truck, Ship, Plane, FileCheck, Snowflake, Zap, Route } from "lucide-react"
 
-const ICONS = { heavy: Truck, sea: Ship, air: Plane, customs: FileCheck, cold: Snowflake, express: Zap, road: Boxes }
+const ICONS = { heavy: Truck, gulf: Route, sea: Ship, air: Plane, customs: FileCheck, cold: Snowflake, express: Zap }
 type Key = keyof typeof ICONS
 
 export default function Services() {
   const t = useTranslations("services")
   const cards: { key: Key; wide?: boolean }[] = [
     { key: "heavy", wide: true },
+    { key: "gulf" },
     { key: "sea" },
     { key: "air" },
     { key: "customs" },
     { key: "cold" },
     { key: "express" },
-    { key: "road" },
   ]
 
   return (

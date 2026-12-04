@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Portsway | Shipping from Türkiye & Europe",
-    "description": "25 years of road, sea and air freight from Türkiye and Europe to Jordan and the Arab world, heavy transport up to 250 tons and customs clearance."
+    "title": "Portsway | Freight from Europe, Türkiye & the Gulf",
+    "description": "25 years of road, sea and air freight between Europe, Türkiye, the Gulf, Jordan, Syria and Iraq, heavy transport up to 250 tons and customs clearance."
   },
   "nav": {
-    "lanes": "Türkiye & Europe",
+    "lanes": "Lanes",
     "heavy": "Heavy Transport",
     "work": "Our work",
     "services": "Services",
@@ -16,16 +16,16 @@
   },
   "hero": {
     "kicker": "25 years in freight & logistics",
-    "titleTop": "From Europe & Türkiye",
+    "titleTop": "From Europe, Türkiye & the Gulf",
     "titleBottom": "to your warehouse door",
-    "lead": "Road, sea and air freight from 10+ European countries to Jordan and the Arab world, and heavy transport up to 250 tons.",
+    "lead": "Road, sea and air freight between Europe, Türkiye, the Gulf, Jordan, Syria and Iraq — in both directions — and heavy transport up to 250 tons.",
     "scroll": "Scroll to start the journey"
   },
   "story": {
     "anchorKicker": "Portsway",
     "anchorTitle": "One partner, ",
     "anchorTitleBold": "every route",
-    "anchorLead": "Our anchor has held for 25 years: we link the ports and roads of Europe and Türkiye to Jordan and the Arab world, and follow every shipment as if it were the only one.",
+    "anchorLead": "Our anchor has held for 25 years: we link the ports and roads of Europe and Türkiye to the Gulf, Jordan, Syria and Iraq, and follow every shipment as if it were the only one.",
     "roadKicker": "Road freight",
     "roadTitle": "Türkiye → Jordan ",
     "roadTitleBold": "in 7 days",
@@ -57,7 +57,12 @@
     "netLead": "Amman (head office), Cairo and Dubai, with certified agents in Türkiye, Serbia, Saudi Arabia, Syria, Lebanon, Sudan and Libya.",
     "netFact1": "Arab countries",
     "netFact2": "offices",
-    "netFact3": "member"
+    "netFact3": "member",
+    "gulfKicker": "The Gulf corridor",
+    "gulfTitle": "The Gulf → Syria, Türkiye & Europe ",
+    "gulfTitleBold": "and back",
+    "gulfLead": "A core lane in both directions: from Saudi Arabia, the UAE and the rest of the Gulf to Syria, Türkiye and Europe, and from Europe and Türkiye back to the Gulf. Jordan is the land bridge between the two, and we run the transit, the crossings and the clearance from Amman.",
+    "gulfCta": "Plan a shipment on this lane"
   },
   "stats": {
     "years": "years in the market",
@@ -78,8 +83,8 @@
     "titleBold": "under one roof",
     "lead": "From a single pallet to a full production line, we plan the route and follow it to delivery.",
     "leadTag": "Our lead service",
-    "lanes": "Shipping from Türkiye & Europe",
-    "lanesBody": "Türkiye → Jordan in 7 days, Europe → Jordan in 13 days, by TIR road or Ro-Ro, with clearance and follow-up to your warehouse.",
+    "lanes": "Our core lanes",
+    "lanesBody": "Türkiye → Jordan in 7 days, Europe → Jordan in 13 days, and the Gulf → Syria, Türkiye and Europe both ways — by TIR road or Ro-Ro, with clearance and follow-up to your warehouse.",
     "heavy": "Heavy transport",
     "heavyBody": "Up to 250 tons per piece, with permits, escort, cranes and installation.",
     "sea": "Sea freight",
@@ -92,8 +97,8 @@
     "coldBody": "Reefer trucks.",
     "express": "Express",
     "expressBody": "Door to door.",
-    "road": "Regional road freight",
-    "roadBody": "Iraq, the Gulf, Syria and Lebanon."
+    "gulf": "The Gulf, Syria & Iraq",
+    "gulfBody": "A core transit lane both ways, plus regional road freight to Iraq and Lebanon."
   },
   "process": {
     "title": "From request to delivery, ",
@@ -176,12 +181,14 @@
     "origins": {
       "turkey": "Türkiye",
       "europe": "Europe",
-      "sea": "World ports"
+      "sea": "World ports",
+      "gulf": "The Gulf"
     },
     "originsSub": {
       "turkey": "Istanbul · Mersin",
       "europe": "10+ countries",
-      "sea": "FCL · Ro-Ro"
+      "sea": "FCL · Ro-Ro",
+      "gulf": "Saudi Arabia · UAE"
     },
     "cargo": {
       "general": "General cargo",
@@ -198,7 +205,7 @@
     "days": "days",
     "mode": "Mode",
     "includes": "Includes",
-    "note": "Transit is indicative for the Jordan lane and confirmed in the quote. For other destinations we calculate it from the delivery point.",
+    "note": "Transit is indicative for the Jordan lane and confirmed in the quote. For the Gulf, Syria and other destinations we calculate it from the delivery point and the crossings.",
     "cta": "Send the request on WhatsApp",
     "modes": {
       "road": "TIR road / Ro-Ro",
@@ -212,7 +219,8 @@
       "permits": "Permits & escort",
       "door": "Door delivery",
       "temp": "Temperature monitoring",
-      "port": "Port handling"
+      "port": "Port handling",
+      "transit": "Transit & crossings"
     },
     "wa": {
       "line1": "Shipment planning request",

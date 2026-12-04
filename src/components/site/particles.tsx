@@ -189,6 +189,8 @@ export default function Particles({ step }: { step: number }) {
       shapes = [
         null,
         sampleShape(octx, anchorMark(img), N, rng(11), 5),
+        // Gulf corridor: back to the globe, which is what draws the lanes.
+        null,
         sampleShape(octx, truck, N, rng(13)),
         sampleShape(octx, ship, N, rng(17)),
         sampleShape(octx, plane, N, rng(19)),

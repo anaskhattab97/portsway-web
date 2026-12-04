@@ -2,24 +2,26 @@
 
 import { useState } from "react"
 import { useTranslations } from "next-intl"
-import { Truck, Ship, Globe, Boxes, Weight, Snowflake } from "lucide-react"
+import { Truck, Ship, Globe, Route, Boxes, Weight, Snowflake } from "lucide-react"
 
 const WA_NUMBER = "962799904095"
 
-type Origin = "turkey" | "europe" | "sea"
+type Origin = "turkey" | "europe" | "gulf" | "sea"
 type Cargo = "general" | "heavy" | "cold"
 
-const ORIGIN_ICON = { turkey: Truck, europe: Globe, sea: Ship }
+const ORIGIN_ICON = { turkey: Truck, europe: Globe, gulf: Route, sea: Ship }
 const CARGO_ICON = { general: Boxes, heavy: Weight, cold: Snowflake }
 
 /**
  * Transit days are only shown for the two lanes the company confirmed:
- * Türkiye → Jordan in 7 days, Europe → Jordan in 13. Sea freight varies by
- * port and port pair, so it is shown as a range the quote settles.
+ * Türkiye → Jordan in 7 days, Europe → Jordan in 13. The Gulf lanes run on to
+ * Syria, Türkiye or Europe, so their transit depends on the delivery point and
+ * the crossings; sea freight varies by port pair. Both are left to the quote.
  */
 const TRANSIT: Record<Origin, string | null> = {
   turkey: "7",
   europe: "13",
+  gulf: null,
   sea: null,
 }
 
@@ -27,6 +29,7 @@ function lane(origin: Origin, cargo: Cargo) {
   if (cargo === "heavy") return { mode: "roadHeavy", inc: ["permits", "tracking", "door"] as const }
   if (cargo === "cold") return { mode: "cold", inc: ["temp", "customs", "tracking"] as const }
   if (origin === "sea") return { mode: "sea", inc: ["port", "customs", "door"] as const }
+  if (origin === "gulf") return { mode: "road", inc: ["transit", "customs", "tracking"] as const }
   return { mode: "road", inc: ["customs", "tracking", "door"] as const }
 }
 
@@ -97,8 +100,8 @@ export default function Planner() {
         <div className="mt-9 grid gap-7">
           <div>
             <h3 className="mb-3.5 text-base font-semibold text-mut">{t("q1")}</h3>
-            <div className="grid grid-cols-3 gap-3 max-[700px]:grid-cols-1">
-              {(["turkey", "europe", "sea"] as const).map((k) => (
+            <div className="grid grid-cols-4 gap-3 max-[900px]:grid-cols-2 max-[520px]:grid-cols-1">
+              {(["turkey", "europe", "gulf", "sea"] as const).map((k) => (
                 <Choice key={k} value={k} current={origin} onPick={setOrigin}
                   label={t(`origins.${k}`)} sub={t(`originsSub.${k}`)} Icon={ORIGIN_ICON[k]} />
               ))}

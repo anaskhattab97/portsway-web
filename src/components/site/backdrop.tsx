@@ -9,10 +9,10 @@ import { asset } from "@/lib/asset"
  * gallery section.
  */
 const CLIPS = [
-  { src: asset("/v/hero.mp4"), poster: asset("/v/hero.jpg"), steps: [0, 1, 2] },
-  { src: asset("/v/port.mp4"), poster: asset("/v/port.jpg"), steps: [3] },
-  { src: asset("/v/air.mp4"), poster: asset("/v/air.jpg"), steps: [4] },
-  { src: asset("/v/heavy.mp4"), poster: asset("/v/heavy.jpg"), steps: [5, 6] },
+  { src: asset("/v/hero.mp4"), poster: asset("/v/hero.jpg"), steps: [0, 1, 2, 3] },
+  { src: asset("/v/port.mp4"), poster: asset("/v/port.jpg"), steps: [4] },
+  { src: asset("/v/air.mp4"), poster: asset("/v/air.jpg"), steps: [5] },
+  { src: asset("/v/heavy.mp4"), poster: asset("/v/heavy.jpg"), steps: [6, 7] },
 ]
 
 export default function Backdrop({ step }: { step: number }) {
